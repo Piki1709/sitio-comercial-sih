@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camisetas Retro</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head> 
+<body>
+    <header>
+     <h1>Camisetas Retro</h1>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<div class="carrito-container" id="carrito-container">
+  <button id="carrito-btn">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="contador-carrito" class="contador-carrito">0</span>
+  </button>
+</div>
+</header>
+
+<!-- Panel lateral del carrito -->
+<div id="carrito-panel" class="carrito-panel carrito-oculto">
+  <div class="carrito-header">
+    <h3>Tu Carrito</h3>
+    <button id="cerrar-carrito" class="cerrar-carrito">×</button>
+  </div>
+  <div id="carrito-items" class="carrito-items"></div>
+  <div class="carrito-footer">
+    <button id="comprar-carrito">Comprar</button>
+    <button id="vaciar-carrito">Vaciar carrito</button>
+  </div>
+</div>
+
+<section>
+  <div class="card">
+      <img src="roma.webp" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta de la Roma (1998-99)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+  <div class="card">
+      <img src="argentina-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta de la seleccion Argentina</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+  <div class="card">
+      <img src="real_madrid-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta del Real Madrid (1995)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+      <img src="ajax-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta del Ajax (1995)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+  <div class="card">
+      <img src="nottingham_forest-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta del Nottingham (1995)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+  <div class="card">
+      <img src="boca-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta de Boca Jrs (1995)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+      <img src="river-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta de River Plate</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+  <div class="card">
+      <img src="man_united-removebg-preview.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta del Manchester United (1995)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+  <div class="card">
+      <img src="brasil2002.png" alt="">
+      <div class="card-titulo">
+          <h3>Camiseta de Brasil (2002)</h3>
+      </div>
+      <div class="card-descripcion">
+          <p>$69,69 (+$5.00 de envio)</p>
+          <button>Comprar</button>
+      </div>
+  </div>
+</section>
+
+<footer>
+&copy; Camisetas Retro - Todos los derechos reservados 2025.
+<div class="social-icons">
+<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><i class="fab fa-facebook-f"></i></a>    
+<a href="#"><i class="fab fa-x"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const carritoBtn = document.getElementById('carrito-btn');
+  const carritoPanel = document.getElementById('carrito-panel');
+  const cerrarCarritoBtn = document.getElementById('cerrar-carrito');
+  const carritoItems = document.getElementById('carrito-items');
+  const contadorCarrito = document.getElementById('contador-carrito');
+  const vaciarCarritoBtn = document.getElementById('vaciar-carrito');
+  const comprarCarritoBtn = document.getElementById('comprar-carrito');
+  const botonesComprar = document.querySelectorAll('.card-descripcion button');
+
+  let carritoData = [];
+
+  // Mostrar/Ocultar carrito
+  carritoBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (carritoData.length > 0) {
+      carritoPanel.classList.toggle('carrito-visible');
+    }
+  });
+
+  cerrarCarritoBtn.addEventListener('click', () => {
+    carritoPanel.classList.remove('carrito-visible');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!carritoPanel.contains(e.target) && !carritoBtn.contains(e.target)) {
+      carritoPanel.classList.remove('carrito-visible');
+    }
+  });
+
+  // Agregar productos
+  botonesComprar.forEach((boton) => {
+    boton.addEventListener('click', (e) => {
+      const card = e.target.closest('.card');
+      const imgEl = card.querySelector('img');
+      const tituloEl = card.querySelector('.card-titulo h3');
+      const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
+      const titulo = tituloEl ? tituloEl.innerText.trim() : 'Artículo';
+
+      carritoData.push({ img: imgSrc, nombre: titulo });
+      actualizarCarrito();
+    });
+  });
+
+  // Actualizar carrito
+  function actualizarCarrito() {
+    carritoItems.innerHTML = '';
+
+    carritoData.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'item-carrito';
+      div.innerHTML = `
+        <img src="${item.img}" alt="${escapeHtml(item.nombre)}">
+        <p>${escapeHtml(item.nombre)}</p>
+        <button class="eliminar-item" data-index="${index}">×</button>
+      `;
+      carritoItems.appendChild(div);
+    });
+
+    // Eliminar individualmente
+    document.querySelectorAll('.eliminar-item').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const i = e.currentTarget.getAttribute('data-index');
+        carritoData.splice(i, 1);
+        actualizarCarrito();
+      });
+    });
+
+    contadorCarrito.textContent = carritoData.length;
+    contadorCarrito.style.display = carritoData.length > 0 ? 'inline-block' : 'none';
+
+    if (carritoData.length === 0) {
+      carritoPanel.classList.remove('carrito-visible');
+    }
+  }
+
+  // Vaciar carrito
+  vaciarCarritoBtn.addEventListener('click', () => {
+    carritoData = [];
+    actualizarCarrito();
+  });
+
+  // Comprar
+  comprarCarritoBtn.addEventListener('click', () => {
+    if (carritoData.length === 0) {
+      alert('Tu carrito está vacío.');
+      return;
+    }
+    alert('¡Compra realizada con éxito!');
+    carritoData = [];
+    actualizarCarrito();
+    carritoPanel.classList.remove('carrito-visible');
+  });
+
+  function escapeHtml(text) {
+    return text.replace(/[&<>"']/g, function(m) {
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];
+    });
+  }
+});
+</script>
+</body>
+</html>

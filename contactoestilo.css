@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Asimovian&family=Bebas+Neue&display=swap');
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Bebas Neue", sans-serif;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: darkcyan;
+    padding: 20px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+header h1 {
+    color: burlywood;
+    font-size: 2em;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+header nav a {
+    color: cyan;
+    text-decoration: none;
+    font-size: 1.5em;
+    padding: 15px;
+}
+
+header nav a:hover {
+    color: burlywood;
+    text-decoration: underline;
+    font-size: 1.6em;
+    transition: all 0.2s ease-in-out;
+}
+
+/* CARDS */
+section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header nav a {
+        font-size: 1.3em;
+        padding: 10px;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    header nav a {
+        font-size: 1.1em;
+    }
+
+    .card {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+/* FORMULARIO DE CONTACTO */
+.contacto {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: #f8f8f8;
+}
+
+.contacto h2 {
+    font-size: 2em;
+    color: darkcyan;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.formulario {
+    width: 100%;
+    max-width: 500px;
+    background-color: beige;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 2px 2px 8px lightgray;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario label {
+    font-size: 1.2em;
+    color: darkcyan;
+}
+
+.formulario input,
+.formulario textarea {
+    padding: 10px;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: sans-serif;
+    background-color: #ffffff;
+    resize: none;
+    outline: none;
+    transition: border 0.3s ease-in-out;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    border: 2px solid burlywood;
+}
+
+.formulario button {
+    padding: 12px;
+    background-color: #AFEEEE;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    color: black;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px lightgray;
+    transition: all 0.2s ease-in-out;
+}
+
+.formulario button:hover {
+    background-color: darkcyan;
+    color: white;
+    font-size: 1.25em;
+}
